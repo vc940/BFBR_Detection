@@ -1,0 +1,839 @@
+nohup: ignoring input
+--- Starting Data Loading and Preprocessing with Polars ---
+Loaded demographics data with shape: (81, 8)
+Loaded training data with shape: (574945, 341)
+Shape after merging with demographics: (574945, 348)
+Correcting sensor data based on handedness...
+Starting feature engineering...
+Converting quaternions to Euler angles...
+Removing gravity from acceleration data...
+Computing angular acceleration...
+Encoded 18 gesture classes.
+Removing sequences with all NaN ToF sensor data...
+Shape after removing NaN sequences and filling remaining NaNs: (556464, 358)
+Computing gradient features...
+--- Data Preprocessing Complete ---
+--- Time taken for data loading and preprocessing: 43.71 seconds ---
+--- Creating FastGestureDataset ---
+Processed 1000/7851 sequences for the dataset.
+Processed 2000/7851 sequences for the dataset.
+Processed 3000/7851 sequences for the dataset.
+Processed 4000/7851 sequences for the dataset.
+Processed 5000/7851 sequences for the dataset.
+Processed 6000/7851 sequences for the dataset.
+Processed 7000/7851 sequences for the dataset.
+--- Dataset created successfully ---
+--- Time taken for dataset creation: 68.12 seconds ---
+--- Starting 5-Fold Cross-Validation ---
+/home/students/cmi/Kaggle-CMI-25/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/collate.py:285: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/home/students/cmi/Kaggle-CMI-25/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/collate.py:285: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/home/students/cmi/Kaggle-CMI-25/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/collate.py:285: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/home/students/cmi/Kaggle-CMI-25/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/collate.py:285: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/home/students/cmi/Kaggle-CMI-25/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/collate.py:285: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+Log file for this fold: runs/run_2/fold_5.log
+==== Starting Fold 5/5 on cuda:3 ====
+  Epoch 1/70
+  Epoch 1 | Train Loss: 1.8751 | Val Loss: 1.2352 | Val Score: 0.7124
+  *** New best score: 0.7124. Model saved. ***
+  Epoch 2/70
+  Epoch 2 | Train Loss: 1.1301 | Val Loss: 0.8377 | Val Score: 0.8321
+  *** New best score: 0.8321. Model saved. ***
+  Epoch 3/70
+  Epoch 3 | Train Loss: 0.8531 | Val Loss: 0.7544 | Val Score: 0.8123
+  Epoch 4/70
+  Epoch 4 | Train Loss: 0.7268 | Val Loss: 0.6984 | Val Score: 0.8346
+  *** New best score: 0.8346. Model saved. ***
+  Epoch 5/70
+  Epoch 5 | Train Loss: 0.6405 | Val Loss: 0.6578 | Val Score: 0.8362
+  *** New best score: 0.8362. Model saved. ***
+  Epoch 6/70
+  Epoch 6 | Train Loss: 0.5659 | Val Loss: 0.8267 | Val Score: 0.7912
+  Epoch 7/70
+  Epoch 7 | Train Loss: 0.5276 | Val Loss: 0.5799 | Val Score: 0.8413
+  *** New best score: 0.8413. Model saved. ***
+  Epoch 8/70
+  Epoch 8 | Train Loss: 0.4902 | Val Loss: 0.5293 | Val Score: 0.8614
+  *** New best score: 0.8614. Model saved. ***
+  Epoch 9/70
+  Epoch 9 | Train Loss: 0.4508 | Val Loss: 0.6226 | Val Score: 0.8509
+  Epoch 10/70
+  Epoch 10 | Train Loss: 0.3992 | Val Loss: 0.5050 | Val Score: 0.8747
+  *** New best score: 0.8747. Model saved. ***
+  Epoch 11/70
+  Epoch 11 | Train Loss: 0.3617 | Val Loss: 0.5434 | Val Score: 0.8575
+  Epoch 12/70
+  Epoch 12 | Train Loss: 0.3368 | Val Loss: 0.5932 | Val Score: 0.8681
+  Epoch 13/70
+  Epoch 13 | Train Loss: 0.3088 | Val Loss: 0.5536 | Val Score: 0.8720
+  Epoch 14/70
+  Epoch 14 | Train Loss: 0.3013 | Val Loss: 0.5441 | Val Score: 0.8712
+  Epoch 15/70
+  Epoch 15 | Train Loss: 0.2912 | Val Loss: 0.5807 | Val Score: 0.8661
+  Epoch 16/70
+  Epoch 16 | Train Loss: 0.2520 | Val Loss: 0.4850 | Val Score: 0.8852
+  *** New best score: 0.8852. Model saved. ***
+  Epoch 17/70
+  Epoch 17 | Train Loss: 0.2121 | Val Loss: 0.5987 | Val Score: 0.8569
+  Epoch 18/70
+  Epoch 18 | Train Loss: 0.1938 | Val Loss: 0.5447 | Val Score: 0.8773
+  Epoch 19/70
+  Epoch 19 | Train Loss: 0.1797 | Val Loss: 0.5004 | Val Score: 0.8826
+  Epoch 20/70
+  Epoch 20 | Train Loss: 0.1822 | Val Loss: 0.6111 | Val Score: 0.8735
+  Epoch 21/70
+  Epoch 21 | Train Loss: 0.1739 | Val Loss: 0.6597 | Val Score: 0.8695
+  Epoch 22/70
+  Epoch 22 | Train Loss: 0.1424 | Val Loss: 0.6604 | Val Score: 0.8674
+  Epoch 23/70
+  Epoch 23 | Train Loss: 0.1601 | Val Loss: 0.6037 | Val Score: 0.8695
+  Epoch 24/70
+  Epoch 24 | Train Loss: 0.0826 | Val Loss: 0.4848 | Val Score: 0.8929
+  *** New best score: 0.8929. Model saved. ***
+  Epoch 25/70
+  Epoch 25 | Train Loss: 0.0526 | Val Loss: 0.4731 | Val Score: 0.8997
+  *** New best score: 0.8997. Model saved. ***
+  Epoch 26/70
+  Epoch 26 | Train Loss: 0.0397 | Val Loss: 0.4812 | Val Score: 0.8999
+  *** New best score: 0.8999. Model saved. ***
+  Epoch 27/70
+  Epoch 27 | Train Loss: 0.0418 | Val Loss: 0.5285 | Val Score: 0.8937
+  Epoch 28/70
+  Epoch 28 | Train Loss: 0.0453 | Val Loss: 0.5197 | Val Score: 0.9004
+  *** New best score: 0.9004. Model saved. ***
+  Epoch 29/70
+  Epoch 29 | Train Loss: 0.0418 | Val Loss: 0.5096 | Val Score: 0.9026
+  *** New best score: 0.9026. Model saved. ***
+  Epoch 30/70
+  Epoch 30 | Train Loss: 0.0410 | Val Loss: 0.5592 | Val Score: 0.8899
+  Epoch 31/70
+  Epoch 31 | Train Loss: 0.0421 | Val Loss: 0.5364 | Val Score: 0.8934
+  Epoch 32/70
+  Epoch 32 | Train Loss: 0.0411 | Val Loss: 0.5242 | Val Score: 0.9015
+  Epoch 33/70
+  Epoch 33 | Train Loss: 0.0323 | Val Loss: 0.4949 | Val Score: 0.9054
+  *** New best score: 0.9054. Model saved. ***
+  Epoch 34/70
+  Epoch 34 | Train Loss: 0.0328 | Val Loss: 0.5344 | Val Score: 0.9028
+  Epoch 35/70
+  Epoch 35 | Train Loss: 0.0351 | Val Loss: 0.5342 | Val Score: 0.8976
+  Epoch 36/70
+  Epoch 36 | Train Loss: 0.0382 | Val Loss: 0.5217 | Val Score: 0.8923
+  Epoch 37/70
+  Epoch 37 | Train Loss: 0.0376 | Val Loss: 0.4975 | Val Score: 0.9035
+  Epoch 38/70
+  Epoch 38 | Train Loss: 0.0471 | Val Loss: 0.5287 | Val Score: 0.8910
+  Epoch 39/70
+  Epoch 39 | Train Loss: 0.0411 | Val Loss: 0.5499 | Val Score: 0.9027
+  Epoch 40/70
+  Epoch 40 | Train Loss: 0.0428 | Val Loss: 0.6096 | Val Score: 0.8909
+  Epoch 41/70
+  Epoch 41 | Train Loss: 0.0226 | Val Loss: 0.5463 | Val Score: 0.9066
+  *** New best score: 0.9066. Model saved. ***
+  Epoch 42/70
+  Epoch 42 | Train Loss: 0.0119 | Val Loss: 0.5197 | Val Score: 0.9087
+  *** New best score: 0.9087. Model saved. ***
+  Epoch 43/70
+  Epoch 43 | Train Loss: 0.0125 | Val Loss: 0.5549 | Val Score: 0.9074
+  Epoch 44/70
+  Epoch 44 | Train Loss: 0.0123 | Val Loss: 0.5459 | Val Score: 0.9083
+  Epoch 45/70
+  Epoch 45 | Train Loss: 0.0110 | Val Loss: 0.5628 | Val Score: 0.9068
+  Epoch 46/70
+  Epoch 46 | Train Loss: 0.0105 | Val Loss: 0.5896 | Val Score: 0.9040
+  Epoch 47/70
+  Epoch 47 | Train Loss: 0.0072 | Val Loss: 0.5468 | Val Score: 0.9085
+  Epoch 48/70
+  Epoch 48 | Train Loss: 0.0076 | Val Loss: 0.5539 | Val Score: 0.9094
+  *** New best score: 0.9094. Model saved. ***
+  Epoch 49/70
+  Epoch 49 | Train Loss: 0.0067 | Val Loss: 0.5432 | Val Score: 0.9111
+  *** New best score: 0.9111. Model saved. ***
+  Epoch 50/70
+  Epoch 50 | Train Loss: 0.0070 | Val Loss: 0.5160 | Val Score: 0.9131
+  *** New best score: 0.9131. Model saved. ***
+  Epoch 51/70
+  Epoch 51 | Train Loss: 0.0094 | Val Loss: 0.5522 | Val Score: 0.9115
+  Epoch 52/70
+  Epoch 52 | Train Loss: 0.0068 | Val Loss: 0.5552 | Val Score: 0.9083
+  Epoch 53/70
+  Epoch 53 | Train Loss: 0.0069 | Val Loss: 0.5745 | Val Score: 0.9038
+  Epoch 54/70
+  Epoch 54 | Train Loss: 0.0095 | Val Loss: 0.5609 | Val Score: 0.9108
+  Epoch 55/70
+  Epoch 55 | Train Loss: 0.0115 | Val Loss: 0.6050 | Val Score: 0.9088
+  Epoch 56/70
+  Epoch 56 | Train Loss: 0.0134 | Val Loss: 0.5701 | Val Score: 0.9042
+  Epoch 57/70
+  Epoch 57 | Train Loss: 0.0085 | Val Loss: 0.5744 | Val Score: 0.9124
+  Epoch 58/70
+  Epoch 58 | Train Loss: 0.0071 | Val Loss: 0.5424 | Val Score: 0.9150
+  *** New best score: 0.9150. Model saved. ***
+  Epoch 59/70
+  Epoch 59 | Train Loss: 0.0050 | Val Loss: 0.5536 | Val Score: 0.9115
+  Epoch 60/70
+  Epoch 60 | Train Loss: 0.0040 | Val Loss: 0.5158 | Val Score: 0.9175
+  *** New best score: 0.9175. Model saved. ***
+  Epoch 61/70
+  Epoch 61 | Train Loss: 0.0043 | Val Loss: 0.5366 | Val Score: 0.9138
+  Epoch 62/70
+  Epoch 62 | Train Loss: 0.0036 | Val Loss: 0.5299 | Val Score: 0.9120
+  Epoch 63/70
+  Epoch 63 | Train Loss: 0.0039 | Val Loss: 0.5426 | Val Score: 0.9147
+  Epoch 64/70
+  Epoch 64 | Train Loss: 0.0036 | Val Loss: 0.5478 | Val Score: 0.9168
+  Epoch 65/70
+  Epoch 65 | Train Loss: 0.0057 | Val Loss: 0.6163 | Val Score: 0.9043
+  Epoch 66/70
+  Epoch 66 | Train Loss: 0.0043 | Val Loss: 0.5722 | Val Score: 0.9118
+  Epoch 67/70
+  Epoch 67 | Train Loss: 0.0046 | Val Loss: 0.5831 | Val Score: 0.9110
+  Epoch 68/70
+  Epoch 68 | Train Loss: 0.0041 | Val Loss: 0.5739 | Val Score: 0.9122
+  Epoch 69/70
+  Epoch 69 | Train Loss: 0.0031 | Val Loss: 0.5679 | Val Score: 0.9128
+  Epoch 70/70
+  Epoch 70 | Train Loss: 0.0034 | Val Loss: 0.5653 | Val Score: 0.9126
+Log file for this fold: runs/run_2/fold_4.log
+==== Starting Fold 4/5 on cuda:3 ====
+  Epoch 1/70
+  Epoch 1 | Train Loss: 1.8761 | Val Loss: 1.3459 | Val Score: 0.6840
+  *** New best score: 0.6840. Model saved. ***
+  Epoch 2/70
+  Epoch 2 | Train Loss: 1.1561 | Val Loss: 0.9711 | Val Score: 0.7938
+  *** New best score: 0.7938. Model saved. ***
+  Epoch 3/70
+  Epoch 3 | Train Loss: 0.8719 | Val Loss: 0.8017 | Val Score: 0.8103
+  *** New best score: 0.8103. Model saved. ***
+  Epoch 4/70
+  Epoch 4 | Train Loss: 0.7385 | Val Loss: 0.7243 | Val Score: 0.8102
+  Epoch 5/70
+  Epoch 5 | Train Loss: 0.6683 | Val Loss: 0.6869 | Val Score: 0.8251
+  *** New best score: 0.8251. Model saved. ***
+  Epoch 6/70
+  Epoch 6 | Train Loss: 0.5794 | Val Loss: 0.7441 | Val Score: 0.7996
+  Epoch 7/70
+  Epoch 7 | Train Loss: 0.5255 | Val Loss: 0.6148 | Val Score: 0.8552
+  *** New best score: 0.8552. Model saved. ***
+  Epoch 8/70
+  Epoch 8 | Train Loss: 0.4821 | Val Loss: 0.5785 | Val Score: 0.8524
+  Epoch 9/70
+  Epoch 9 | Train Loss: 0.4403 | Val Loss: 0.7148 | Val Score: 0.8151
+  Epoch 10/70
+  Epoch 10 | Train Loss: 0.4116 | Val Loss: 0.5893 | Val Score: 0.8602
+  *** New best score: 0.8602. Model saved. ***
+  Epoch 11/70
+  Epoch 11 | Train Loss: 0.3696 | Val Loss: 0.6044 | Val Score: 0.8631
+  *** New best score: 0.8631. Model saved. ***
+  Epoch 12/70
+  Epoch 12 | Train Loss: 0.3519 | Val Loss: 0.6294 | Val Score: 0.8584
+  Epoch 13/70
+  Epoch 13 | Train Loss: 0.3425 | Val Loss: 0.6259 | Val Score: 0.8580
+  Epoch 14/70
+  Epoch 14 | Train Loss: 0.3130 | Val Loss: 0.6789 | Val Score: 0.8661
+  *** New best score: 0.8661. Model saved. ***
+  Epoch 15/70
+  Epoch 15 | Train Loss: 0.2852 | Val Loss: 0.5272 | Val Score: 0.8798
+  *** New best score: 0.8798. Model saved. ***
+  Epoch 16/70
+  Epoch 16 | Train Loss: 0.2185 | Val Loss: 0.5713 | Val Score: 0.8648
+  Epoch 17/70
+  Epoch 17 | Train Loss: 0.2417 | Val Loss: 0.6172 | Val Score: 0.8698
+  Epoch 18/70
+  Epoch 18 | Train Loss: 0.1758 | Val Loss: 0.6059 | Val Score: 0.8729
+  Epoch 19/70
+  Epoch 19 | Train Loss: 0.1864 | Val Loss: 0.5862 | Val Score: 0.8725
+  Epoch 20/70
+  Epoch 20 | Train Loss: 0.1773 | Val Loss: 0.5654 | Val Score: 0.8890
+  *** New best score: 0.8890. Model saved. ***
+  Epoch 21/70
+  Epoch 21 | Train Loss: 0.1616 | Val Loss: 0.5402 | Val Score: 0.8811
+  Epoch 22/70
+  Epoch 22 | Train Loss: 0.1409 | Val Loss: 0.6990 | Val Score: 0.8631
+  Epoch 23/70
+  Epoch 23 | Train Loss: 0.1446 | Val Loss: 0.5635 | Val Score: 0.8820
+  Epoch 24/70
+  Epoch 24 | Train Loss: 0.1080 | Val Loss: 0.6425 | Val Score: 0.8797
+  Epoch 25/70
+  Epoch 25 | Train Loss: 0.1422 | Val Loss: 0.6659 | Val Score: 0.8718
+  Epoch 26/70
+  Epoch 26 | Train Loss: 0.1066 | Val Loss: 0.6386 | Val Score: 0.8716
+  Epoch 27/70
+  Epoch 27 | Train Loss: 0.1087 | Val Loss: 0.8100 | Val Score: 0.8677
+  Epoch 28/70
+  Epoch 28 | Train Loss: 0.0731 | Val Loss: 0.5687 | Val Score: 0.8935
+  *** New best score: 0.8935. Model saved. ***
+  Epoch 29/70
+  Epoch 29 | Train Loss: 0.0418 | Val Loss: 0.5488 | Val Score: 0.9007
+  *** New best score: 0.9007. Model saved. ***
+  Epoch 30/70
+  Epoch 30 | Train Loss: 0.0305 | Val Loss: 0.5602 | Val Score: 0.8980
+  Epoch 31/70
+  Epoch 31 | Train Loss: 0.0295 | Val Loss: 0.5675 | Val Score: 0.9051
+  *** New best score: 0.9051. Model saved. ***
+  Epoch 32/70
+  Epoch 32 | Train Loss: 0.0280 | Val Loss: 0.5464 | Val Score: 0.9063
+  *** New best score: 0.9063. Model saved. ***
+  Epoch 33/70
+  Epoch 33 | Train Loss: 0.0325 | Val Loss: 0.5445 | Val Score: 0.9098
+  *** New best score: 0.9098. Model saved. ***
+  Epoch 34/70
+  Epoch 34 | Train Loss: 0.0320 | Val Loss: 0.6003 | Val Score: 0.9021
+  Epoch 35/70
+  Epoch 35 | Train Loss: 0.0326 | Val Loss: 0.6615 | Val Score: 0.8950
+  Epoch 36/70
+  Epoch 36 | Train Loss: 0.0264 | Val Loss: 0.6641 | Val Score: 0.8971
+  Epoch 37/70
+  Epoch 37 | Train Loss: 0.0232 | Val Loss: 0.5746 | Val Score: 0.9000
+  Epoch 38/70
+  Epoch 38 | Train Loss: 0.0217 | Val Loss: 0.6252 | Val Score: 0.8953
+  Epoch 39/70
+  Epoch 39 | Train Loss: 0.0183 | Val Loss: 0.6148 | Val Score: 0.8992
+  Epoch 40/70
+  Epoch 40 | Train Loss: 0.0176 | Val Loss: 0.6120 | Val Score: 0.8995
+  Epoch 41/70
+  Epoch 41 | Train Loss: 0.0126 | Val Loss: 0.5924 | Val Score: 0.9072
+  Epoch 42/70
+  Epoch 42 | Train Loss: 0.0110 | Val Loss: 0.5984 | Val Score: 0.9038
+  Epoch 43/70
+  Epoch 43 | Train Loss: 0.0073 | Val Loss: 0.5920 | Val Score: 0.9071
+  Epoch 44/70
+  Epoch 44 | Train Loss: 0.0094 | Val Loss: 0.5944 | Val Score: 0.9128
+  *** New best score: 0.9128. Model saved. ***
+  Epoch 45/70
+  Epoch 45 | Train Loss: 0.0077 | Val Loss: 0.6219 | Val Score: 0.9044
+  Epoch 46/70
+  Epoch 46 | Train Loss: 0.0086 | Val Loss: 0.6222 | Val Score: 0.9064
+  Epoch 47/70
+  Epoch 47 | Train Loss: 0.0074 | Val Loss: 0.6167 | Val Score: 0.9088
+  Epoch 48/70
+  Epoch 48 | Train Loss: 0.0093 | Val Loss: 0.6457 | Val Score: 0.8992
+  Epoch 49/70
+  Epoch 49 | Train Loss: 0.0097 | Val Loss: 0.6234 | Val Score: 0.9075
+  Epoch 50/70
+  Epoch 50 | Train Loss: 0.0121 | Val Loss: 0.6412 | Val Score: 0.9065
+  Epoch 51/70
+  Epoch 51 | Train Loss: 0.0110 | Val Loss: 0.6249 | Val Score: 0.9108
+  Epoch 52/70
+  Epoch 52 | Train Loss: 0.0076 | Val Loss: 0.5992 | Val Score: 0.9109
+  Epoch 53/70
+  Epoch 53 | Train Loss: 0.0067 | Val Loss: 0.6025 | Val Score: 0.9136
+  *** New best score: 0.9136. Model saved. ***
+  Epoch 54/70
+  Epoch 54 | Train Loss: 0.0058 | Val Loss: 0.6161 | Val Score: 0.9102
+  Epoch 55/70
+  Epoch 55 | Train Loss: 0.0056 | Val Loss: 0.6083 | Val Score: 0.9138
+  *** New best score: 0.9138. Model saved. ***
+  Epoch 56/70
+  Epoch 56 | Train Loss: 0.0040 | Val Loss: 0.6053 | Val Score: 0.9113
+  Epoch 57/70
+  Epoch 57 | Train Loss: 0.0065 | Val Loss: 0.6179 | Val Score: 0.9125
+  Epoch 58/70
+  Epoch 58 | Train Loss: 0.0044 | Val Loss: 0.6203 | Val Score: 0.9125
+  Epoch 59/70
+  Epoch 59 | Train Loss: 0.0054 | Val Loss: 0.6347 | Val Score: 0.9097
+  Epoch 60/70
+  Epoch 60 | Train Loss: 0.0063 | Val Loss: 0.6333 | Val Score: 0.9094
+  Epoch 61/70
+  Epoch 61 | Train Loss: 0.0038 | Val Loss: 0.6328 | Val Score: 0.9111
+  Epoch 62/70
+  Epoch 62 | Train Loss: 0.0039 | Val Loss: 0.6520 | Val Score: 0.9105
+  Epoch 63/70
+  Epoch 63 | Train Loss: 0.0035 | Val Loss: 0.6525 | Val Score: 0.9097
+  Epoch 64/70
+  Epoch 64 | Train Loss: 0.0043 | Val Loss: 0.6390 | Val Score: 0.9101
+  Epoch 65/70
+  Epoch 65 | Train Loss: 0.0036 | Val Loss: 0.6386 | Val Score: 0.9142
+  *** New best score: 0.9142. Model saved. ***
+  Epoch 66/70
+  Epoch 66 | Train Loss: 0.0032 | Val Loss: 0.6377 | Val Score: 0.9145
+  *** New best score: 0.9145. Model saved. ***
+  Epoch 67/70
+  Epoch 67 | Train Loss: 0.0034 | Val Loss: 0.6369 | Val Score: 0.9141
+  Epoch 68/70
+  Epoch 68 | Train Loss: 0.0037 | Val Loss: 0.6323 | Val Score: 0.9137
+  Epoch 69/70
+  Epoch 69 | Train Loss: 0.0032 | Val Loss: 0.6356 | Val Score: 0.9123
+  Epoch 70/70
+  Epoch 70 | Train Loss: 0.0035 | Val Loss: 0.6453 | Val Score: 0.9141
+--- Training Complete ---
+Cross-validation results:
+[(0, 0.9082140886469183), (1, 0.9026459223974261), (2, 0.8985788890051627), (3, 0.914543413706514), (4, 0.9174866794604506)]
+Log file for this fold: runs/run_2/fold_2.log
+==== Starting Fold 2/5 on cuda:2 ====
+  Epoch 1/70
+  Epoch 1 | Train Loss: 1.8473 | Val Loss: 1.2881 | Val Score: 0.6841
+  *** New best score: 0.6841. Model saved. ***
+  Epoch 2/70
+  Epoch 2 | Train Loss: 1.1525 | Val Loss: 0.9139 | Val Score: 0.7775
+  *** New best score: 0.7775. Model saved. ***
+  Epoch 3/70
+  Epoch 3 | Train Loss: 0.8766 | Val Loss: 0.8140 | Val Score: 0.7850
+  *** New best score: 0.7850. Model saved. ***
+  Epoch 4/70
+  Epoch 4 | Train Loss: 0.7539 | Val Loss: 0.6877 | Val Score: 0.8182
+  *** New best score: 0.8182. Model saved. ***
+  Epoch 5/70
+  Epoch 5 | Train Loss: 0.6309 | Val Loss: 0.6688 | Val Score: 0.8221
+  *** New best score: 0.8221. Model saved. ***
+  Epoch 6/70
+  Epoch 6 | Train Loss: 0.5750 | Val Loss: 0.6355 | Val Score: 0.8414
+  *** New best score: 0.8414. Model saved. ***
+  Epoch 7/70
+  Epoch 7 | Train Loss: 0.5420 | Val Loss: 0.5890 | Val Score: 0.8535
+  *** New best score: 0.8535. Model saved. ***
+  Epoch 8/70
+  Epoch 8 | Train Loss: 0.5033 | Val Loss: 0.6082 | Val Score: 0.8497
+  Epoch 9/70
+  Epoch 9 | Train Loss: 0.4592 | Val Loss: 0.5819 | Val Score: 0.8509
+  Epoch 10/70
+  Epoch 10 | Train Loss: 0.4267 | Val Loss: 0.5787 | Val Score: 0.8511
+  Epoch 11/70
+  Epoch 11 | Train Loss: 0.3923 | Val Loss: 0.5651 | Val Score: 0.8452
+  Epoch 12/70
+  Epoch 12 | Train Loss: 0.3512 | Val Loss: 0.5966 | Val Score: 0.8471
+  Epoch 13/70
+  Epoch 13 | Train Loss: 0.3556 | Val Loss: 0.5973 | Val Score: 0.8521
+  Epoch 14/70
+  Epoch 14 | Train Loss: 0.3185 | Val Loss: 0.5140 | Val Score: 0.8719
+  *** New best score: 0.8719. Model saved. ***
+  Epoch 15/70
+  Epoch 15 | Train Loss: 0.2737 | Val Loss: 0.5710 | Val Score: 0.8454
+  Epoch 16/70
+  Epoch 16 | Train Loss: 0.2716 | Val Loss: 0.6088 | Val Score: 0.8580
+  Epoch 17/70
+  Epoch 17 | Train Loss: 0.2421 | Val Loss: 0.5818 | Val Score: 0.8620
+  Epoch 18/70
+  Epoch 18 | Train Loss: 0.2242 | Val Loss: 0.6399 | Val Score: 0.8347
+  Epoch 19/70
+  Epoch 19 | Train Loss: 0.2078 | Val Loss: 0.6485 | Val Score: 0.8610
+  Epoch 20/70
+  Epoch 20 | Train Loss: 0.1969 | Val Loss: 0.5973 | Val Score: 0.8659
+  Epoch 21/70
+  Epoch 21 | Train Loss: 0.1779 | Val Loss: 0.6521 | Val Score: 0.8573
+  Epoch 22/70
+  Epoch 22 | Train Loss: 0.0968 | Val Loss: 0.5134 | Val Score: 0.8879
+  *** New best score: 0.8879. Model saved. ***
+  Epoch 23/70
+  Epoch 23 | Train Loss: 0.0791 | Val Loss: 0.5201 | Val Score: 0.8867
+  Epoch 24/70
+  Epoch 24 | Train Loss: 0.0763 | Val Loss: 0.5620 | Val Score: 0.8834
+  Epoch 25/70
+  Epoch 25 | Train Loss: 0.0520 | Val Loss: 0.5445 | Val Score: 0.8924
+  *** New best score: 0.8924. Model saved. ***
+  Epoch 26/70
+  Epoch 26 | Train Loss: 0.0536 | Val Loss: 0.5563 | Val Score: 0.8892
+  Epoch 27/70
+  Epoch 27 | Train Loss: 0.0432 | Val Loss: 0.5821 | Val Score: 0.8894
+  Epoch 28/70
+  Epoch 28 | Train Loss: 0.0427 | Val Loss: 0.5532 | Val Score: 0.8962
+  *** New best score: 0.8962. Model saved. ***
+  Epoch 29/70
+  Epoch 29 | Train Loss: 0.0394 | Val Loss: 0.6519 | Val Score: 0.8903
+  Epoch 30/70
+  Epoch 30 | Train Loss: 0.0668 | Val Loss: 0.5984 | Val Score: 0.8874
+  Epoch 31/70
+  Epoch 31 | Train Loss: 0.0499 | Val Loss: 0.6282 | Val Score: 0.8870
+  Epoch 32/70
+  Epoch 32 | Train Loss: 0.0647 | Val Loss: 0.6197 | Val Score: 0.8871
+  Epoch 33/70
+  Epoch 33 | Train Loss: 0.0491 | Val Loss: 0.5959 | Val Score: 0.8853
+  Epoch 34/70
+  Epoch 34 | Train Loss: 0.0355 | Val Loss: 0.5984 | Val Score: 0.8879
+  Epoch 35/70
+  Epoch 35 | Train Loss: 0.0536 | Val Loss: 0.6106 | Val Score: 0.8845
+  Epoch 36/70
+  Epoch 36 | Train Loss: 0.0291 | Val Loss: 0.5706 | Val Score: 0.9007
+  *** New best score: 0.9007. Model saved. ***
+  Epoch 37/70
+  Epoch 37 | Train Loss: 0.0235 | Val Loss: 0.5845 | Val Score: 0.8969
+  Epoch 38/70
+  Epoch 38 | Train Loss: 0.0273 | Val Loss: 0.5826 | Val Score: 0.8945
+  Epoch 39/70
+  Epoch 39 | Train Loss: 0.0148 | Val Loss: 0.5961 | Val Score: 0.8929
+  Epoch 40/70
+  Epoch 40 | Train Loss: 0.0138 | Val Loss: 0.6045 | Val Score: 0.8976
+  Epoch 41/70
+  Epoch 41 | Train Loss: 0.0135 | Val Loss: 0.5961 | Val Score: 0.8982
+  Epoch 42/70
+  Epoch 42 | Train Loss: 0.0146 | Val Loss: 0.6295 | Val Score: 0.8880
+  Epoch 43/70
+  Epoch 43 | Train Loss: 0.0171 | Val Loss: 0.6440 | Val Score: 0.8938
+  Epoch 44/70
+  Epoch 44 | Train Loss: 0.0114 | Val Loss: 0.6248 | Val Score: 0.8953
+  Epoch 45/70
+  Epoch 45 | Train Loss: 0.0107 | Val Loss: 0.6383 | Val Score: 0.8909
+  Epoch 46/70
+  Epoch 46 | Train Loss: 0.0183 | Val Loss: 0.6119 | Val Score: 0.8937
+  Epoch 47/70
+  Epoch 47 | Train Loss: 0.0133 | Val Loss: 0.6204 | Val Score: 0.8963
+  Epoch 48/70
+  Epoch 48 | Train Loss: 0.0104 | Val Loss: 0.6546 | Val Score: 0.8993
+  Epoch 49/70
+  Epoch 49 | Train Loss: 0.0138 | Val Loss: 0.6194 | Val Score: 0.8952
+  Epoch 50/70
+  Epoch 50 | Train Loss: 0.0143 | Val Loss: 0.6333 | Val Score: 0.8964
+  Epoch 51/70
+  Epoch 51 | Train Loss: 0.0158 | Val Loss: 0.6233 | Val Score: 0.9002
+  Epoch 52/70
+  Epoch 52 | Train Loss: 0.0104 | Val Loss: 0.6389 | Val Score: 0.8935
+  Epoch 53/70
+  Epoch 53 | Train Loss: 0.0084 | Val Loss: 0.6350 | Val Score: 0.8955
+  Epoch 54/70
+  Epoch 54 | Train Loss: 0.0067 | Val Loss: 0.6273 | Val Score: 0.9000
+  Epoch 55/70
+  Epoch 55 | Train Loss: 0.0059 | Val Loss: 0.6168 | Val Score: 0.9002
+  Epoch 56/70
+  Epoch 56 | Train Loss: 0.0069 | Val Loss: 0.6384 | Val Score: 0.8971
+  Epoch 57/70
+  Epoch 57 | Train Loss: 0.0062 | Val Loss: 0.6277 | Val Score: 0.9009
+  *** New best score: 0.9009. Model saved. ***
+  Epoch 58/70
+  Epoch 58 | Train Loss: 0.0063 | Val Loss: 0.6252 | Val Score: 0.8984
+  Epoch 59/70
+  Epoch 59 | Train Loss: 0.0061 | Val Loss: 0.6311 | Val Score: 0.8978
+  Epoch 60/70
+  Epoch 60 | Train Loss: 0.0059 | Val Loss: 0.6508 | Val Score: 0.8989
+  Epoch 61/70
+  Epoch 61 | Train Loss: 0.0106 | Val Loss: 0.6401 | Val Score: 0.8983
+  Epoch 62/70
+  Epoch 62 | Train Loss: 0.0070 | Val Loss: 0.6357 | Val Score: 0.9026
+  *** New best score: 0.9026. Model saved. ***
+  Epoch 63/70
+  Epoch 63 | Train Loss: 0.0062 | Val Loss: 0.6530 | Val Score: 0.9003
+  Epoch 64/70
+  Epoch 64 | Train Loss: 0.0049 | Val Loss: 0.6266 | Val Score: 0.9022
+  Epoch 65/70
+  Epoch 65 | Train Loss: 0.0049 | Val Loss: 0.6306 | Val Score: 0.8976
+  Epoch 66/70
+  Epoch 66 | Train Loss: 0.0051 | Val Loss: 0.6263 | Val Score: 0.8994
+  Epoch 67/70
+  Epoch 67 | Train Loss: 0.0050 | Val Loss: 0.6498 | Val Score: 0.8993
+  Epoch 68/70
+  Epoch 68 | Train Loss: 0.0047 | Val Loss: 0.6409 | Val Score: 0.9001
+  Epoch 69/70
+  Epoch 69 | Train Loss: 0.0047 | Val Loss: 0.6450 | Val Score: 0.8959
+  Epoch 70/70
+  Epoch 70 | Train Loss: 0.0049 | Val Loss: 0.6537 | Val Score: 0.8979
+Log file for this fold: runs/run_2/fold_1.log
+==== Starting Fold 1/5 on cuda:2 ====
+  Epoch 1/70
+  Epoch 1 | Train Loss: 1.8863 | Val Loss: 1.2606 | Val Score: 0.6839
+  *** New best score: 0.6839. Model saved. ***
+  Epoch 2/70
+  Epoch 2 | Train Loss: 1.1817 | Val Loss: 0.9381 | Val Score: 0.7728
+  *** New best score: 0.7728. Model saved. ***
+  Epoch 3/70
+  Epoch 3 | Train Loss: 0.8889 | Val Loss: 0.8145 | Val Score: 0.7881
+  *** New best score: 0.7881. Model saved. ***
+  Epoch 4/70
+  Epoch 4 | Train Loss: 0.7414 | Val Loss: 0.7680 | Val Score: 0.8154
+  *** New best score: 0.8154. Model saved. ***
+  Epoch 5/70
+  Epoch 5 | Train Loss: 0.6500 | Val Loss: 0.6428 | Val Score: 0.8442
+  *** New best score: 0.8442. Model saved. ***
+  Epoch 6/70
+  Epoch 6 | Train Loss: 0.5709 | Val Loss: 0.6792 | Val Score: 0.8422
+  Epoch 7/70
+  Epoch 7 | Train Loss: 0.5203 | Val Loss: 0.6399 | Val Score: 0.8368
+  Epoch 8/70
+  Epoch 8 | Train Loss: 0.4819 | Val Loss: 0.5843 | Val Score: 0.8421
+  Epoch 9/70
+  Epoch 9 | Train Loss: 0.4392 | Val Loss: 0.6683 | Val Score: 0.8476
+  *** New best score: 0.8476. Model saved. ***
+  Epoch 10/70
+  Epoch 10 | Train Loss: 0.3959 | Val Loss: 0.5703 | Val Score: 0.8626
+  *** New best score: 0.8626. Model saved. ***
+  Epoch 11/70
+  Epoch 11 | Train Loss: 0.3583 | Val Loss: 0.6109 | Val Score: 0.8640
+  *** New best score: 0.8640. Model saved. ***
+  Epoch 12/70
+  Epoch 12 | Train Loss: 0.3497 | Val Loss: 0.5810 | Val Score: 0.8625
+  Epoch 13/70
+  Epoch 13 | Train Loss: 0.3343 | Val Loss: 0.5144 | Val Score: 0.8762
+  *** New best score: 0.8762. Model saved. ***
+  Epoch 14/70
+  Epoch 14 | Train Loss: 0.2785 | Val Loss: 0.5175 | Val Score: 0.8782
+  *** New best score: 0.8782. Model saved. ***
+  Epoch 15/70
+  Epoch 15 | Train Loss: 0.2543 | Val Loss: 0.5660 | Val Score: 0.8623
+  Epoch 16/70
+  Epoch 16 | Train Loss: 0.2489 | Val Loss: 0.5464 | Val Score: 0.8739
+  Epoch 17/70
+  Epoch 17 | Train Loss: 0.2027 | Val Loss: 0.6876 | Val Score: 0.8477
+  Epoch 18/70
+  Epoch 18 | Train Loss: 0.1933 | Val Loss: 0.5054 | Val Score: 0.8915
+  *** New best score: 0.8915. Model saved. ***
+  Epoch 19/70
+  Epoch 19 | Train Loss: 0.1532 | Val Loss: 0.5916 | Val Score: 0.8749
+  Epoch 20/70
+  Epoch 20 | Train Loss: 0.1820 | Val Loss: 0.5174 | Val Score: 0.8930
+  *** New best score: 0.8930. Model saved. ***
+  Epoch 21/70
+  Epoch 21 | Train Loss: 0.1554 | Val Loss: 0.5781 | Val Score: 0.8574
+  Epoch 22/70
+  Epoch 22 | Train Loss: 0.1310 | Val Loss: 0.6138 | Val Score: 0.8685
+  Epoch 23/70
+  Epoch 23 | Train Loss: 0.1187 | Val Loss: 0.5509 | Val Score: 0.8810
+  Epoch 24/70
+  Epoch 24 | Train Loss: 0.1280 | Val Loss: 0.7242 | Val Score: 0.8625
+  Epoch 25/70
+  Epoch 25 | Train Loss: 0.1297 | Val Loss: 0.6383 | Val Score: 0.8705
+  Epoch 26/70
+  Epoch 26 | Train Loss: 0.0878 | Val Loss: 0.6110 | Val Score: 0.8750
+  Epoch 27/70
+  Epoch 27 | Train Loss: 0.1156 | Val Loss: 0.6294 | Val Score: 0.8811
+  Epoch 28/70
+  Epoch 28 | Train Loss: 0.0604 | Val Loss: 0.4698 | Val Score: 0.8965
+  *** New best score: 0.8965. Model saved. ***
+  Epoch 29/70
+  Epoch 29 | Train Loss: 0.0382 | Val Loss: 0.5338 | Val Score: 0.9003
+  *** New best score: 0.9003. Model saved. ***
+  Epoch 30/70
+  Epoch 30 | Train Loss: 0.0319 | Val Loss: 0.5517 | Val Score: 0.8940
+  Epoch 31/70
+  Epoch 31 | Train Loss: 0.0280 | Val Loss: 0.5109 | Val Score: 0.9041
+  *** New best score: 0.9041. Model saved. ***
+  Epoch 32/70
+  Epoch 32 | Train Loss: 0.0226 | Val Loss: 0.5333 | Val Score: 0.9015
+  Epoch 33/70
+  Epoch 33 | Train Loss: 0.0201 | Val Loss: 0.5896 | Val Score: 0.8910
+  Epoch 34/70
+  Epoch 34 | Train Loss: 0.0194 | Val Loss: 0.5525 | Val Score: 0.8999
+  Epoch 35/70
+  Epoch 35 | Train Loss: 0.0259 | Val Loss: 0.6074 | Val Score: 0.8967
+  Epoch 36/70
+  Epoch 36 | Train Loss: 0.0315 | Val Loss: 0.6573 | Val Score: 0.8934
+  Epoch 37/70
+  Epoch 37 | Train Loss: 0.0390 | Val Loss: 0.6600 | Val Score: 0.8827
+  Epoch 38/70
+  Epoch 38 | Train Loss: 0.0347 | Val Loss: 0.5909 | Val Score: 0.8942
+  Epoch 39/70
+  Epoch 39 | Train Loss: 0.0228 | Val Loss: 0.5436 | Val Score: 0.8993
+  Epoch 40/70
+  Epoch 40 | Train Loss: 0.0123 | Val Loss: 0.5349 | Val Score: 0.9009
+  Epoch 41/70
+  Epoch 41 | Train Loss: 0.0111 | Val Loss: 0.5627 | Val Score: 0.8994
+  Epoch 42/70
+  Epoch 42 | Train Loss: 0.0112 | Val Loss: 0.5566 | Val Score: 0.9055
+  *** New best score: 0.9055. Model saved. ***
+  Epoch 43/70
+  Epoch 43 | Train Loss: 0.0082 | Val Loss: 0.5435 | Val Score: 0.9066
+  *** New best score: 0.9066. Model saved. ***
+  Epoch 44/70
+  Epoch 44 | Train Loss: 0.0090 | Val Loss: 0.5313 | Val Score: 0.9076
+  *** New best score: 0.9076. Model saved. ***
+  Epoch 45/70
+  Epoch 45 | Train Loss: 0.0077 | Val Loss: 0.5348 | Val Score: 0.9067
+  Epoch 46/70
+  Epoch 46 | Train Loss: 0.0075 | Val Loss: 0.5630 | Val Score: 0.8994
+  Epoch 47/70
+  Epoch 47 | Train Loss: 0.0084 | Val Loss: 0.5687 | Val Score: 0.9031
+  Epoch 48/70
+  Epoch 48 | Train Loss: 0.0080 | Val Loss: 0.5793 | Val Score: 0.8942
+  Epoch 49/70
+  Epoch 49 | Train Loss: 0.0078 | Val Loss: 0.5540 | Val Score: 0.9050
+  Epoch 50/70
+  Epoch 50 | Train Loss: 0.0102 | Val Loss: 0.5892 | Val Score: 0.8998
+  Epoch 51/70
+  Epoch 51 | Train Loss: 0.0121 | Val Loss: 0.5953 | Val Score: 0.9002
+  Epoch 52/70
+  Epoch 52 | Train Loss: 0.0076 | Val Loss: 0.5633 | Val Score: 0.8994
+  Epoch 53/70
+  Epoch 53 | Train Loss: 0.0075 | Val Loss: 0.5840 | Val Score: 0.9004
+  Epoch 54/70
+  Epoch 54 | Train Loss: 0.0061 | Val Loss: 0.5740 | Val Score: 0.9006
+  Epoch 55/70
+  Epoch 55 | Train Loss: 0.0052 | Val Loss: 0.5696 | Val Score: 0.9012
+  Epoch 56/70
+  Epoch 56 | Train Loss: 0.0044 | Val Loss: 0.5794 | Val Score: 0.9010
+  Epoch 57/70
+  Epoch 57 | Train Loss: 0.0051 | Val Loss: 0.5909 | Val Score: 0.8984
+  Epoch 58/70
+  Epoch 58 | Train Loss: 0.0048 | Val Loss: 0.5736 | Val Score: 0.9082
+  *** New best score: 0.9082. Model saved. ***
+  Epoch 59/70
+  Epoch 59 | Train Loss: 0.0037 | Val Loss: 0.5765 | Val Score: 0.9035
+  Epoch 60/70
+  Epoch 60 | Train Loss: 0.0041 | Val Loss: 0.5951 | Val Score: 0.9026
+  Epoch 61/70
+  Epoch 61 | Train Loss: 0.0035 | Val Loss: 0.5854 | Val Score: 0.9020
+  Epoch 62/70
+  Epoch 62 | Train Loss: 0.0047 | Val Loss: 0.5961 | Val Score: 0.8961
+  Epoch 63/70
+  Epoch 63 | Train Loss: 0.0050 | Val Loss: 0.5894 | Val Score: 0.8954
+  Epoch 64/70
+  Epoch 64 | Train Loss: 0.0044 | Val Loss: 0.5752 | Val Score: 0.9038
+  Epoch 65/70
+  Epoch 65 | Train Loss: 0.0059 | Val Loss: 0.6004 | Val Score: 0.8915
+  Epoch 66/70
+  Epoch 66 | Train Loss: 0.0045 | Val Loss: 0.5839 | Val Score: 0.9037
+  Epoch 67/70
+  Epoch 67 | Train Loss: 0.0040 | Val Loss: 0.5878 | Val Score: 0.9026
+  Epoch 68/70
+  Epoch 68 | Train Loss: 0.0039 | Val Loss: 0.5924 | Val Score: 0.9022
+  Epoch 69/70
+  Epoch 69 | Train Loss: 0.0032 | Val Loss: 0.5873 | Val Score: 0.9032
+  Epoch 70/70
+  Epoch 70 | Train Loss: 0.0038 | Val Loss: 0.5742 | Val Score: 0.9024
+Log file for this fold: runs/run_2/fold_3.log
+==== Starting Fold 3/5 on cuda:2 ====
+  Epoch 1/70
+  Epoch 1 | Train Loss: 1.9058 | Val Loss: 1.3430 | Val Score: 0.6928
+  *** New best score: 0.6928. Model saved. ***
+  Epoch 2/70
+  Epoch 2 | Train Loss: 1.1639 | Val Loss: 0.9668 | Val Score: 0.7981
+  *** New best score: 0.7981. Model saved. ***
+  Epoch 3/70
+  Epoch 3 | Train Loss: 0.8880 | Val Loss: 0.9217 | Val Score: 0.7772
+  Epoch 4/70
+  Epoch 4 | Train Loss: 0.7505 | Val Loss: 0.7854 | Val Score: 0.8309
+  *** New best score: 0.8309. Model saved. ***
+  Epoch 5/70
+  Epoch 5 | Train Loss: 0.6600 | Val Loss: 0.7239 | Val Score: 0.8307
+  Epoch 6/70
+  Epoch 6 | Train Loss: 0.5803 | Val Loss: 0.7417 | Val Score: 0.8375
+  *** New best score: 0.8375. Model saved. ***
+  Epoch 7/70
+  Epoch 7 | Train Loss: 0.5398 | Val Loss: 0.7120 | Val Score: 0.8239
+  Epoch 8/70
+  Epoch 8 | Train Loss: 0.4929 | Val Loss: 0.8528 | Val Score: 0.7988
+  Epoch 9/70
+  Epoch 9 | Train Loss: 0.4582 | Val Loss: 0.7315 | Val Score: 0.8409
+  *** New best score: 0.8409. Model saved. ***
+  Epoch 10/70
+  Epoch 10 | Train Loss: 0.4119 | Val Loss: 0.6617 | Val Score: 0.8457
+  *** New best score: 0.8457. Model saved. ***
+  Epoch 11/70
+  Epoch 11 | Train Loss: 0.3913 | Val Loss: 0.6529 | Val Score: 0.8499
+  *** New best score: 0.8499. Model saved. ***
+  Epoch 12/70
+  Epoch 12 | Train Loss: 0.3519 | Val Loss: 0.7155 | Val Score: 0.8455
+  Epoch 13/70
+  Epoch 13 | Train Loss: 0.3684 | Val Loss: 0.6077 | Val Score: 0.8562
+  *** New best score: 0.8562. Model saved. ***
+  Epoch 14/70
+  Epoch 14 | Train Loss: 0.3100 | Val Loss: 0.7743 | Val Score: 0.8164
+  Epoch 15/70
+  Epoch 15 | Train Loss: 0.2711 | Val Loss: 0.6372 | Val Score: 0.8608
+  *** New best score: 0.8608. Model saved. ***
+  Epoch 16/70
+  Epoch 16 | Train Loss: 0.2421 | Val Loss: 0.5975 | Val Score: 0.8752
+  *** New best score: 0.8752. Model saved. ***
+  Epoch 17/70
+  Epoch 17 | Train Loss: 0.2429 | Val Loss: 0.6749 | Val Score: 0.8438
+  Epoch 18/70
+  Epoch 18 | Train Loss: 0.2360 | Val Loss: 0.6465 | Val Score: 0.8587
+  Epoch 19/70
+  Epoch 19 | Train Loss: 0.2185 | Val Loss: 0.7014 | Val Score: 0.8448
+  Epoch 20/70
+  Epoch 20 | Train Loss: 0.2184 | Val Loss: 0.5791 | Val Score: 0.8713
+  Epoch 21/70
+  Epoch 21 | Train Loss: 0.1786 | Val Loss: 0.8933 | Val Score: 0.8448
+  Epoch 22/70
+  Epoch 22 | Train Loss: 0.1644 | Val Loss: 0.6598 | Val Score: 0.8823
+  *** New best score: 0.8823. Model saved. ***
+  Epoch 23/70
+  Epoch 23 | Train Loss: 0.1504 | Val Loss: 0.7254 | Val Score: 0.8600
+  Epoch 24/70
+  Epoch 24 | Train Loss: 0.1529 | Val Loss: 0.6711 | Val Score: 0.8720
+  Epoch 25/70
+  Epoch 25 | Train Loss: 0.1491 | Val Loss: 0.7867 | Val Score: 0.8572
+  Epoch 26/70
+  Epoch 26 | Train Loss: 0.1272 | Val Loss: 0.6723 | Val Score: 0.8705
+  Epoch 27/70
+  Epoch 27 | Train Loss: 0.1355 | Val Loss: 0.7351 | Val Score: 0.8593
+  Epoch 28/70
+  Epoch 28 | Train Loss: 0.1052 | Val Loss: 0.7905 | Val Score: 0.8672
+  Epoch 29/70
+  Epoch 29 | Train Loss: 0.0864 | Val Loss: 0.6486 | Val Score: 0.8778
+  Epoch 30/70
+  Epoch 30 | Train Loss: 0.0643 | Val Loss: 0.6877 | Val Score: 0.8899
+  *** New best score: 0.8899. Model saved. ***
+  Epoch 31/70
+  Epoch 31 | Train Loss: 0.0358 | Val Loss: 0.6177 | Val Score: 0.8942
+  *** New best score: 0.8942. Model saved. ***
+  Epoch 32/70
+  Epoch 32 | Train Loss: 0.0367 | Val Loss: 0.6659 | Val Score: 0.8841
+  Epoch 33/70
+  Epoch 33 | Train Loss: 0.0258 | Val Loss: 0.6383 | Val Score: 0.8945
+  *** New best score: 0.8945. Model saved. ***
+  Epoch 34/70
+  Epoch 34 | Train Loss: 0.0241 | Val Loss: 0.6989 | Val Score: 0.8884
+  Epoch 35/70
+  Epoch 35 | Train Loss: 0.0210 | Val Loss: 0.6724 | Val Score: 0.8918
+  Epoch 36/70
+  Epoch 36 | Train Loss: 0.0206 | Val Loss: 0.7045 | Val Score: 0.8896
+  Epoch 37/70
+  Epoch 37 | Train Loss: 0.0213 | Val Loss: 0.6915 | Val Score: 0.8904
+  Epoch 38/70
+  Epoch 38 | Train Loss: 0.0217 | Val Loss: 0.7065 | Val Score: 0.8893
+  Epoch 39/70
+  Epoch 39 | Train Loss: 0.0222 | Val Loss: 0.7559 | Val Score: 0.8891
+  Epoch 40/70
+  Epoch 40 | Train Loss: 0.0193 | Val Loss: 0.7306 | Val Score: 0.8826
+  Epoch 41/70
+  Epoch 41 | Train Loss: 0.0130 | Val Loss: 0.6976 | Val Score: 0.8922
+  Epoch 42/70
+  Epoch 42 | Train Loss: 0.0102 | Val Loss: 0.7094 | Val Score: 0.8881
+  Epoch 43/70
+  Epoch 43 | Train Loss: 0.0085 | Val Loss: 0.7016 | Val Score: 0.8939
+  Epoch 44/70
+  Epoch 44 | Train Loss: 0.0072 | Val Loss: 0.6984 | Val Score: 0.8923
+  Epoch 45/70
+  Epoch 45 | Train Loss: 0.0081 | Val Loss: 0.6832 | Val Score: 0.8933
+  Epoch 46/70
+  Epoch 46 | Train Loss: 0.0096 | Val Loss: 0.7721 | Val Score: 0.8867
+  Epoch 47/70
+  Epoch 47 | Train Loss: 0.0180 | Val Loss: 0.7568 | Val Score: 0.8822
+  Epoch 48/70
+  Epoch 48 | Train Loss: 0.0138 | Val Loss: 0.7683 | Val Score: 0.8913
+  Epoch 49/70
+  Epoch 49 | Train Loss: 0.0080 | Val Loss: 0.7057 | Val Score: 0.8884
+  Epoch 50/70
+  Epoch 50 | Train Loss: 0.0068 | Val Loss: 0.7039 | Val Score: 0.8899
+  Epoch 51/70
+  Epoch 51 | Train Loss: 0.0058 | Val Loss: 0.6858 | Val Score: 0.8939
+  Epoch 52/70
+  Epoch 52 | Train Loss: 0.0062 | Val Loss: 0.7271 | Val Score: 0.8986
+  *** New best score: 0.8986. Model saved. ***
+  Epoch 53/70
+  Epoch 53 | Train Loss: 0.0054 | Val Loss: 0.7178 | Val Score: 0.8952
+  Epoch 54/70
+  Epoch 54 | Train Loss: 0.0055 | Val Loss: 0.7216 | Val Score: 0.8919
+  Epoch 55/70
+  Epoch 55 | Train Loss: 0.0056 | Val Loss: 0.7241 | Val Score: 0.8951
+  Epoch 56/70
+  Epoch 56 | Train Loss: 0.0050 | Val Loss: 0.7154 | Val Score: 0.8937
+  Epoch 57/70
+  Epoch 57 | Train Loss: 0.0055 | Val Loss: 0.7426 | Val Score: 0.8958
+  Epoch 58/70
+  Epoch 58 | Train Loss: 0.0051 | Val Loss: 0.7424 | Val Score: 0.8961
+  Epoch 59/70
+  Epoch 59 | Train Loss: 0.0048 | Val Loss: 0.7613 | Val Score: 0.8951
+  Epoch 60/70
+  Epoch 60 | Train Loss: 0.0049 | Val Loss: 0.7199 | Val Score: 0.8923
+  Epoch 61/70
+  Epoch 61 | Train Loss: 0.0041 | Val Loss: 0.7341 | Val Score: 0.8943
+  Epoch 62/70
+  Epoch 62 | Train Loss: 0.0041 | Val Loss: 0.7263 | Val Score: 0.8965
+  Epoch 63/70
+  Epoch 63 | Train Loss: 0.0039 | Val Loss: 0.7275 | Val Score: 0.8928
+  Epoch 64/70
+  Epoch 64 | Train Loss: 0.0032 | Val Loss: 0.7375 | Val Score: 0.8969
+  Epoch 65/70
+  Epoch 65 | Train Loss: 0.0039 | Val Loss: 0.7289 | Val Score: 0.8892
+  Epoch 66/70
+  Epoch 66 | Train Loss: 0.0038 | Val Loss: 0.7440 | Val Score: 0.8954
+  Epoch 67/70
+  Epoch 67 | Train Loss: 0.0035 | Val Loss: 0.7383 | Val Score: 0.8937
+  Epoch 68/70
+  Epoch 68 | Train Loss: 0.0037 | Val Loss: 0.7377 | Val Score: 0.8939
+  Epoch 69/70
+  Epoch 69 | Train Loss: 0.0034 | Val Loss: 0.7345 | Val Score: 0.8940
+  Epoch 70/70
+  Epoch 70 | Train Loss: 0.0030 | Val Loss: 0.7370 | Val Score: 0.8951
